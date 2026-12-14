@@ -40,11 +40,11 @@ docs/      проектные материалы
 
 ## Запуск
 
-Собрать и запустить backend в Docker из корня репозитория:
+Запустить backend в Docker Compose из корня репозитория:
 
 ```powershell
-docker build -t knit-pattern-service ./backend
-docker run --rm -p 8000:8000 knit-pattern-service
+docker compose up --build
 ```
 
 После запуска откройте `http://localhost:8000/docs` для документации API.
+Остановить и удалить контейнер можно командой `docker compose down`.
