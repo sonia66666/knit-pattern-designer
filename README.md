@@ -56,4 +56,5 @@ docker compose up --build
 ```
 
 После запуска откройте `http://localhost:8000/docs` для документации API.
+Состояние контейнера можно посмотреть командой `docker compose ps`.
 Остановить и удалить контейнер можно командой `docker compose down`.
