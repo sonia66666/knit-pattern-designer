@@ -2,11 +2,15 @@
 
 from fastapi import FastAPI
 
+from app.api.patterns import router as patterns_router
+
 app = FastAPI(
-    title="Knit Pattern Designer API",
-    description="API for hand-knitting pattern design and yarn selection.",
+    title="Knit Pattern Service",
+    description="Microservice for hand-knitting pattern data.",
     version="0.1.0",
 )
+
+app.include_router(patterns_router)
 
 
 @app.get("/health", tags=["system"])
