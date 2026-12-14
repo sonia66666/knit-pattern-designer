@@ -40,7 +40,16 @@ docs/      проектные материалы
 
 ## Запуск
 
-Запустить backend в Docker Compose из корня репозитория:
+Чтобы запустить backend локально без Docker, из корня репозитория выполните:
+
+```powershell
+cd backend
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
+
+Либо запустите backend в Docker Compose:
 
 ```powershell
 docker compose up --build
