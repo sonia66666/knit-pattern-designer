@@ -40,5 +40,11 @@ docs/      проектные материалы
 
 ## Запуск
 
-Инструкции по установке и запуску будут добавлены вместе с настройкой backend и
-frontend.
+Собрать и запустить backend в Docker из корня репозитория:
+
+```powershell
+docker build -t knit-pattern-service ./backend
+docker run --rm -p 8000:8000 knit-pattern-service
+```
+
+После запуска откройте `http://localhost:8000/docs` для документации API.
