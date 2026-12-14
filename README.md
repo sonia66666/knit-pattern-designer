@@ -27,13 +27,13 @@
 - Цветовое сравнение: CIELAB и CIEDE2000.
 
 Frontend и backend разрабатываются как отдельные приложения. Backend будет
-состоять из независимо запускаемых микросервисов; границы сервисов и контракты
-их взаимодействия будут определяться по мере проектирования API.
+состоять из независимо запускаемых микросервисов; границы сервисов описаны в
+документе архитектуры, а контракты API уточняются при реализации.
 
 ## Структура
 
 ```text
-backend/   API и предметная логика
+backend/   независимо запускаемые backend-сервисы
 frontend/  веб-интерфейс и редактор узоров
 docs/      проектные материалы
 ```
@@ -45,7 +45,7 @@ docs/      проектные материалы
 Чтобы запустить backend локально без Docker, из корня репозитория выполните:
 
 ```powershell
-cd backend
+cd backend\pattern-service
 py -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock.txt
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload

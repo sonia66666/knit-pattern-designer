@@ -1,7 +1,7 @@
 [project]
-name = "knit-pattern-designer-api"
+name = "knit-pattern-designer-pattern-service"
 version = "0.1.0"
-description = "API for designing hand-knitting patterns and selecting yarn"
+description = "Microservice for hand-knitting pattern data"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115,<1.0",

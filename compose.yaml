@@ -1,6 +1,6 @@
 services:
   pattern-service:
     build:
-      context: ./backend
+      context: ./backend/pattern-service
     ports:
       - "8000:8000"
