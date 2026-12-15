@@ -51,12 +51,13 @@ py -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
-Либо запустите backend в Docker Compose:
+Либо запустите оба backend-сервиса в Docker Compose:
 
 ```powershell
 docker compose up --build
 ```
 
-После запуска откройте `http://localhost:8000/docs` для документации API.
-Состояние контейнера можно посмотреть командой `docker compose ps`.
-Остановить и удалить контейнер можно командой `docker compose down`.
+Документация API доступна на `http://localhost:8000/docs` для узоров и
+`http://localhost:8001/docs` для каталога пряжи.
+Состояние контейнеров можно посмотреть командой `docker compose ps`.
+Остановить и удалить контейнеры можно командой `docker compose down`.
