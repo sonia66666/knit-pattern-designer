@@ -40,9 +40,42 @@ docs/      проектные материалы
 
 Планируемые границы сервисов описаны в [документе архитектуры](docs/architecture.md).
 
-## Запуск
+## Запуск через Docker Compose
 
-Чтобы запустить backend локально без Docker, из корня репозитория выполните:
+Установите и запустите Docker Desktop. Убедитесь, что команды `docker version`
+и `docker compose version` работают в терминале. Из корня репозитория выполните:
+
+```powershell
+docker compose up --build
+```
+
+Команда собирает образы и запускает оба сервиса. В другом терминале можно
+проверить состояние контейнеров командой `docker compose ps`. Статус `healthy`
+означает, что проверка `/health` проходит.
+
+- [Документация API узоров](http://localhost:8000/docs)
+- [Документация API каталога пряжи](http://localhost:8001/docs)
+
+Для просмотра журналов выполните `docker compose logs -f`. Чтобы остановить
+сервисы, нажмите Ctrl+C в терминале запуска. Удалить контейнеры и сеть проекта
+можно командой `docker compose down`.
+
+## Проверка API
+
+При запущенных контейнерах и установленном Python 3.11+ выполните из корня
+репозитория:
+
+```powershell
+py -m unittest discover -s tests -v
+```
+
+Тесты проверяют доступность обоих сервисов, принятие корректной схемы и отказ
+при неверных размерах, цветах и ссылках на палитру. Успешный запуск завершается
+сообщением `OK`.
+
+## Локальный запуск без Docker
+
+Для запуска Pattern Service в PowerShell из корня репозитория выполните:
 
 ```powershell
 cd backend\pattern-service
@@ -51,13 +84,6 @@ py -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
-Либо запустите оба backend-сервиса в Docker Compose:
-
-```powershell
-docker compose up --build
-```
-
-Документация API доступна на `http://localhost:8000/docs` для узоров и
-`http://localhost:8001/docs` для каталога пряжи.
-Состояние контейнеров можно посмотреть командой `docker compose ps`.
-Остановить и удалить контейнеры можно командой `docker compose down`.
+Для Yarn Catalog Service повторите команды в отдельном терминале из корня
+репозитория, перейдя в `backend\yarn-catalog-service` и добавив к команде
+`uvicorn` параметр `--port 8001`.
