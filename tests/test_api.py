@@ -5,6 +5,7 @@ import os
 import unittest
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
+from uuid import UUID
 
 
 PATTERN_URL = os.environ.get("PATTERN_URL", "http://localhost:8000")
@@ -39,6 +40,11 @@ class ServiceTests(unittest.TestCase):
             "valid": True, "name": "Test pattern", "width": 2,
             "height": 2, "used_color_count": 2,
         })
+
+    def test_create_pattern(self):
+        project = request_json(f"{PATTERN_URL}/patterns", self.pattern)
+        self.assertEqual(UUID(project.pop("id")).version, 4)
+        self.assertEqual(project, self.pattern)
 
     def test_invalid_patterns(self):
         cases = {

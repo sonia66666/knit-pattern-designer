@@ -2,6 +2,7 @@
 
 from re import fullmatch
 from typing import Self
+from uuid import UUID
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
@@ -44,3 +45,9 @@ class PatternDefinition(BaseModel):
                 if color_id is not None and color_id not in self.palette:
                     raise ValueError(f"Unknown palette color ID: {color_id}")
         return self
+
+
+class PatternProject(PatternDefinition):
+    """A pattern project with its server-assigned identifier."""
+
+    id: UUID
